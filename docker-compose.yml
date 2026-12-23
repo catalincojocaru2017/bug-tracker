@@ -2,6 +2,9 @@ networks:
   bugtracker:
     driver: bridge
 
+volumes:
+  bugtracker-data:
+
 services:
   frontend:
     build:
@@ -27,7 +30,9 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./data:/app/data
+      - bugtracker-data:/app/data
+    environment:
+      - DB_PATH=/app/data/bugs.db
     networks:
       - bugtracker
     healthcheck:
